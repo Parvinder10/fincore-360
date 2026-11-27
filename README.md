@@ -10,11 +10,10 @@
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15-336791.svg)](https://www.postgresql.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> **Architect & Author**: Parvinder  
+> **Author**: Parvinder  
 > **GitHub Repository**: [https://github.com/Parvinder10/fincore-360](https://github.com/Parvinder10/fincore-360)  
 > **Live Production Dashboard**: [https://fincore-360.vercel.app/](https://fincore-360.vercel.app/)  
-> **Vercel Project**: [https://vercel.com/parvinder10s-projects/fincore-360](https://vercel.com/parvinder10s-projects/fincore-360)  
-> **Portfolio Target**: Senior SDET / QA Automation Engineer / Financial Systems Quality Architect  
+> **Role**: SDET / QA Automation Engineer  
 > **Core Focus**: Financial Correctness Testing, Independent Calculation Oracles, Double-Entry Ledger Reconciliation, Concurrency Guards, and AI Financial Validation.
 
 ---
@@ -203,16 +202,7 @@ The pipeline (`.github/workflows/ci.yml`) automatically executes on every commit
 
 ---
 
-## 9. Interview Demonstration Talking Points
-
-- **Independent Oracle**: Explain why importing application code into tests leads to circular validation and how our isolated mathematical oracle guarantees financial truth.
-- **Double-Entry Ledger Integrity**: Explain how the reconciliation formula $\sum D - \sum P = \sum \text{Outstanding}$ protects financial ledgers.
-- **Optimistic Concurrency Control**: Explain how concurrent payments are guarded against race conditions using version locks.
-- **AI Oracle**: Explain how we prevent LLM hallucinations by cross-checking claimed totals against PostgreSQL tables.
-
----
-
-## 10. Repository Structure
+## 9. Repository Structure
 
 ```
 fincore-360/
@@ -255,5 +245,5 @@ fincore-360/
 
 ---
 
-## 11. License
+## 10. License
 This project is licensed under the MIT License — authored by **Parvinder**.

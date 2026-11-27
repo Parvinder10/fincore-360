@@ -1,7 +1,7 @@
 # FINCORE 360 — Interview Preparation & Demonstration Playbook
 
 > **Candidate**: Parvinder  
-> **Role Target**: Senior SDET / QA Automation Architect / Fintech Quality Engineer  
+> **Role Target**: SDET / QA Automation Engineer / Fintech Quality Engineer  
 > **Core Differentiator**: Financial Correctness Testing, Independent Calculation Oracles, Double-Entry Ledger Reconciliation.
 
 ---
