@@ -1,7 +1,8 @@
 # FINCORE 360 — Financial Application Quality & Automation Platform
 
-[![CI/CD Pipeline](https://github.com/parvinder/fincore-360/actions/workflows/ci.yml/badge.svg)](https://github.com/parvinder/fincore-360/actions/workflows/ci.yml)
-[![Tests Passing](https://img.shields.io/badge/Tests-33%2F33%20Passing-brightgreen.svg)](https://github.com/parvinder/fincore-360)
+[![CI/CD Pipeline](https://github.com/Parvinder10/fincore-360/actions/workflows/ci.yml/badge.svg)](https://github.com/Parvinder10/fincore-360/actions/workflows/ci.yml)
+[![Live Demo on Vercel](https://img.shields.io/badge/Vercel-Live%20Dashboard-black?logo=vercel)](https://temporary-quick-slate-xf1aftr-anon-mu-topaz.vercel.app)
+[![Tests Passing](https://img.shields.io/badge/Tests-33%2F33%20Passing-brightgreen.svg)](https://github.com/Parvinder10/fincore-360)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.5-blue.svg)](https://www.typescriptlang.org/)
 [![Playwright](https://img.shields.io/badge/Playwright-1.65-orange.svg)](https://playwright.dev/)
 [![React](https://img.shields.io/badge/React-18.3-61dafb.svg)](https://react.dev/)
@@ -10,6 +11,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 > **Architect & Author**: Parvinder  
+> **GitHub Repository**: [https://github.com/Parvinder10/fincore-360](https://github.com/Parvinder10/fincore-360)  
+> **Live Vercel Dashboard**: [https://temporary-quick-slate-xf1aftr-anon-mu-topaz.vercel.app](https://temporary-quick-slate-xf1aftr-anon-mu-topaz.vercel.app)  
+> **Vercel Project**: [parvinder10s-projects/quick-slate-xf1aftr](https://vercel.com/parvinder10s-projects/quick-slate-xf1aftr)  
 > **Portfolio Target**: Senior SDET / QA Automation Engineer / Financial Systems Quality Architect  
 > **Core Focus**: Financial Correctness Testing, Independent Calculation Oracles, Double-Entry Ledger Reconciliation, Concurrency Guards, and AI Financial Validation.
 
@@ -127,6 +131,10 @@ FINCORE 360 includes 5 documented, controlled defect demonstrations in `tests/de
 
 ## 7. Quickstart & Execution Commands
 
+### Live Dashboard Demo
+- **Live Vercel Application**: [https://temporary-quick-slate-xf1aftr-anon-mu-topaz.vercel.app](https://temporary-quick-slate-xf1aftr-anon-mu-topaz.vercel.app)
+- **Vercel Project Dashboard**: [https://vercel.com/parvinder10s-projects/quick-slate-xf1aftr](https://vercel.com/parvinder10s-projects/quick-slate-xf1aftr)
+
 ### Prerequisites
 - Node.js v20+ and npm v10+
 - Git
@@ -134,7 +142,7 @@ FINCORE 360 includes 5 documented, controlled defect demonstrations in `tests/de
 ### Installation & Setup
 ```bash
 # Clone the repository
-git clone https://github.com/parvinder/fincore-360.git
+git clone https://github.com/Parvinder10/fincore-360.git
 cd fincore-360
 
 # Install dependencies
