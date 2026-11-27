@@ -1,0 +1,112 @@
+name: FINCORE 360 - Quality & Automation Pipeline
+
+on:
+  push:
+    branches: [main, master, develop]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  financial-quality-pipeline:
+    name: Financial Engine, API & E2E Verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: fincore
+          POSTGRES_PASSWORD: fincorepassword123
+          POSTGRES_DB: fincore360_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      NODE_ENV: test
+      PORT: 4000
+      HOST: 0.0.0.0
+      DATABASE_URL: "postgresql://fincore:fincorepassword123@localhost:5432/fincore360_ci"
+      JWT_SECRET: "ci_fincore360_super_secret_jwt_key_2026_secur3"
+      CORS_ORIGIN: "http://localhost:3000"
+      AI_SUMMARY_ENABLED: "true"
+      CI: true
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js v20.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install Root Dependencies
+        run: npm ci
+
+      - name: Install Backend Dependencies
+        working-directory: ./backend
+        run: npm ci
+
+      - name: Install Frontend Dependencies
+        working-directory: ./frontend
+        run: npm ci
+
+      - name: Install Playwright Chromium & System Dependencies
+        run: npx playwright install --with-deps chromium
+
+      - name: Configure PostgreSQL Database & Run Migrations
+        working-directory: ./backend
+        run: |
+          cp prisma/schema.postgres.prisma prisma/schema.prisma || true
+          npx prisma generate
+          npx prisma db push --accept-data-loss
+          npx tsx prisma/seed.ts
+
+      - name: Build Frontend Application
+        working-directory: ./frontend
+        run: npm run build
+
+      - name: 1. Execute Financial Engine Unit Tests (Vitest)
+        working-directory: ./backend
+        run: npm run test:unit
+
+      - name: 2. Execute Independent Financial Calculation Oracle Tests
+        run: npx playwright test tests/financial
+
+      - name: 3. Execute API Automation & Security Tests
+        run: npx playwright test tests/api
+
+      - name: 4. Execute Double-Entry Database Reconciliation Tests
+        run: npx playwright test tests/database
+
+      - name: 5. Execute Controlled Defect Demonstrations & Regressions
+        run: npx playwright test tests/defects
+
+      - name: 6. Execute Advanced Concurrency & AI Validation Tests
+        run: npx playwright test tests/advanced
+
+      - name: 7. Execute Browser UI End-to-End Tests (Playwright POM)
+        run: npx playwright test tests/e2e
+
+      - name: Upload Playwright Test Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-html-report
+          path: playwright-report/
+          retention-days: 30
+
+      - name: Upload Failure Screenshots & Traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-test-results
+          path: test-results/
+          retention-days: 14
