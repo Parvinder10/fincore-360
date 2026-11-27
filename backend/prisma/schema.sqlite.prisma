@@ -1,0 +1,157 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Organization {
+  id        String   @id @default(uuid())
+  name      String
+  code      String   @unique
+  createdAt DateTime @default(now())
+
+  users        User[]
+  customers    Customer[]
+  loans        Loan[]
+  transactions Transaction[]
+  auditLogs    AuditLog[]
+
+  @@map("organizations")
+}
+
+model User {
+  id             String       @id @default(uuid())
+  organizationId String
+  email          String       @unique
+  passwordHash   String
+  name           String
+  role           String       @default("STANDARD_USER")
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  auditLogs      AuditLog[]
+
+  @@map("users")
+}
+
+model Customer {
+  id               String       @id @default(uuid())
+  organizationId   String
+  customerNumber   String       @unique
+  firstName        String
+  lastName         String
+  email            String
+  phone            String
+  creditScore      Int
+  employmentStatus String
+  annualIncome     Float
+  kycStatus        String       @default("PENDING")
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  organization     Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  loans            Loan[]
+
+  @@map("customers")
+}
+
+model Loan {
+  id                   String             @id @default(uuid())
+  organizationId       String
+  customerId           String
+  loanNumber           String             @unique
+  principalAmount      Float
+  annualInterestRate   Float
+  termMonths           Int
+  calculationMethod    String             @default("REDUCING_BALANCE")
+  monthlyEMI           Float
+  totalInterest        Float
+  totalPayable         Float
+  disbursementDate     DateTime           @default(now())
+  firstPaymentDate     DateTime
+  status               String             @default("PENDING_APPROVAL")
+  outstandingPrincipal Float
+  outstandingInterest  Float
+  totalPaidPrincipal   Float              @default(0)
+  totalPaidInterest    Float              @default(0)
+  totalLateFees        Float              @default(0)
+  version              Int                @default(1)
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+
+  organization         Organization       @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  customer             Customer           @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  repaymentSchedules   RepaymentSchedule[]
+  transactions         Transaction[]
+
+  @@map("loans")
+}
+
+model RepaymentSchedule {
+  id                String   @id @default(uuid())
+  loanId            String
+  installmentNumber Int
+  dueDate           DateTime
+  beginningBalance  Float
+  emi               Float
+  principalAmount   Float
+  interestAmount    Float
+  endingBalance     Float
+  paidAmount        Float    @default(0)
+  status            String   @default("PENDING")
+  paidDate          DateTime?
+  lateFee           Float    @default(0)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  loan              Loan     @relation(fields: [loanId], references: [id], onDelete: Cascade)
+
+  @@unique([loanId, installmentNumber])
+  @@map("repayment_schedules")
+}
+
+model Transaction {
+  id                     String   @id @default(uuid())
+  organizationId         String
+  loanId                 String
+  transactionNumber      String   @unique
+  idempotencyKey         String?  @unique
+  type                   String
+  amount                 Float
+  principalPortion       Float    @default(0)
+  interestPortion        Float    @default(0)
+  feePortion             Float    @default(0)
+  balanceAfter           Float
+  paymentMethod          String   @default("BANK_TRANSFER")
+  referenceNote          String?
+  reversalOfTransactionId String?
+  isReversed             Boolean  @default(false)
+  processedBy            String   @default("SYSTEM")
+  createdAt              DateTime @default(now())
+
+  organization           Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  loan                   Loan         @relation(fields: [loanId], references: [id], onDelete: Cascade)
+
+  @@map("transactions")
+}
+
+model AuditLog {
+  id             String       @id @default(uuid())
+  organizationId String
+  userId         String?
+  action         String
+  entityType     String
+  entityId       String
+  details        String
+  ipAddress      String?
+  createdAt      DateTime     @default(now())
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user           User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@map("audit_logs")
+}
