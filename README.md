@@ -1,7 +1,7 @@
 # FINCORE 360 — Financial Application Quality & Automation Platform
 
 [![CI/CD Pipeline](https://github.com/Parvinder10/fincore-360/actions/workflows/ci.yml/badge.svg)](https://github.com/Parvinder10/fincore-360/actions/workflows/ci.yml)
-[![Live Demo on Vercel](https://img.shields.io/badge/Vercel-Live%20Dashboard-black?logo=vercel)](https://temporary-quick-slate-xf1aftr-anon-mu-topaz.vercel.app)
+[![Live Demo on Vercel](https://img.shields.io/badge/Vercel-fincore--360.vercel.app-black?logo=vercel)](https://fincore-360.vercel.app/)
 [![Tests Passing](https://img.shields.io/badge/Tests-33%2F33%20Passing-brightgreen.svg)](https://github.com/Parvinder10/fincore-360)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.5-blue.svg)](https://www.typescriptlang.org/)
 [![Playwright](https://img.shields.io/badge/Playwright-1.65-orange.svg)](https://playwright.dev/)
@@ -12,8 +12,8 @@
 
 > **Architect & Author**: Parvinder  
 > **GitHub Repository**: [https://github.com/Parvinder10/fincore-360](https://github.com/Parvinder10/fincore-360)  
-> **Live Vercel Dashboard**: [https://temporary-quick-slate-xf1aftr-anon-mu-topaz.vercel.app](https://temporary-quick-slate-xf1aftr-anon-mu-topaz.vercel.app)  
-> **Vercel Project**: [parvinder10s-projects/quick-slate-xf1aftr](https://vercel.com/parvinder10s-projects/quick-slate-xf1aftr)  
+> **Live Production Dashboard**: [https://fincore-360.vercel.app/](https://fincore-360.vercel.app/)  
+> **Vercel Project**: [https://vercel.com/parvinder10s-projects/fincore-360](https://vercel.com/parvinder10s-projects/fincore-360)  
 > **Portfolio Target**: Senior SDET / QA Automation Engineer / Financial Systems Quality Architect  
 > **Core Focus**: Financial Correctness Testing, Independent Calculation Oracles, Double-Entry Ledger Reconciliation, Concurrency Guards, and AI Financial Validation.
 
@@ -131,9 +131,9 @@ FINCORE 360 includes 5 documented, controlled defect demonstrations in `tests/de
 
 ## 7. Quickstart & Execution Commands
 
-### Live Dashboard Demo
-- **Live Vercel Application**: [https://temporary-quick-slate-xf1aftr-anon-mu-topaz.vercel.app](https://temporary-quick-slate-xf1aftr-anon-mu-topaz.vercel.app)
-- **Vercel Project Dashboard**: [https://vercel.com/parvinder10s-projects/quick-slate-xf1aftr](https://vercel.com/parvinder10s-projects/quick-slate-xf1aftr)
+### Live Production Dashboard
+- **Live Vercel Application**: [https://fincore-360.vercel.app/](https://fincore-360.vercel.app/)
+- **Vercel Project Settings**: [https://vercel.com/parvinder10s-projects/fincore-360](https://vercel.com/parvinder10s-projects/fincore-360)
 
 ### Prerequisites
 - Node.js v20+ and npm v10+
